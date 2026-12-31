@@ -1,8 +1,6 @@
 import java.io.*;
 
 public class Solution {
-    private static final int CASE_DIFF = 'a' - 'A';
-    
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         String str = br.readLine();
@@ -10,12 +8,10 @@ public class Solution {
         
         for (int i = 0; i < str.length(); i++) {
             char ch = str.charAt(i);
-            if (ch >= 'A' && ch <= 'Z') {
-                sb.append((char) (ch + CASE_DIFF));
-            } else if (ch >= 'a' && ch <= 'z') {
-                sb.append((char) (ch - CASE_DIFF));
+            if (Character.isUpperCase(ch)) {
+                sb.append(Character.toLowerCase(ch));
             } else {
-                sb.append(ch);
+                sb.append(Character.toUpperCase(ch));
             }
         }
         
